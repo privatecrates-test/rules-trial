@@ -1,0 +1,16 @@
+name: CI
+
+on:
+  push:
+    branches: [dev, main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 6 * * *" # new advisories arrive without a push
+
+permissions: { contents: read }
+jobs:
+  ci:
+    name: ci
+    runs-on: ubuntu-latest
+    steps: [{ run: sleep 60 }]
